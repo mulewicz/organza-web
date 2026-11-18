@@ -607,12 +607,12 @@ body:has(> main:is(.collage, .diuna-spread, .studio-spread, .runway-gallery, .pr
 }
 
 /* Align the home page sections with the bottom edge of its sticky menu. */
-html:has(body > .orbit-footer) {
+html:has(body > .intro-line) {
   scroll-padding-top: 64px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:has(body > .orbit-footer) {
+  html:has(body > .intro-line) {
     scroll-snap-type: y mandatory;
   }
 
@@ -626,6 +626,21 @@ html:has(body > .orbit-footer) {
   .organza-introduction,
   .open-agenda {
     scroll-snap-stop: always;
+  }
+}
+
+@media (max-width: 850px) and (prefers-reduced-motion: no-preference) {
+  html:has(body > .intro-line) {
+    scroll-snap-type: y proximity;
+  }
+
+  body:has(> .intro-line) > main > .hero {
+    scroll-snap-align: none;
+  }
+
+  .organza-introduction,
+  .open-agenda {
+    scroll-snap-stop: normal;
   }
 }
 
@@ -1077,4 +1092,10 @@ footer.orbit-footer {
     margin-top: 8px;
     padding-top: 8px;
   }
+}
+
+.arrow-up-right {
+  width: .85em;
+  height: .85em;
+  vertical-align: -.04em;
 }
