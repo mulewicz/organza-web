@@ -701,3 +701,330 @@ body > .site-header.refined-navbar {
     justify-self: end;
   }
 }
+
+/* Photographic O in the home page footer. */
+footer.orbit-footer {
+  display: block;
+  padding: clamp(26px, 4vw, 60px) 12px 24px;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--ink);
+  text-align: center;
+  font: 500 13px/1.5 Montserrat, Arial, sans-serif;
+}
+
+.orbit-footer-stage {
+  --orbit-radius: 39%;
+  --orbit-duration: 54s;
+  --orbit-photo-width: 12.5%;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  justify-items: center;
+  width: min(100%, 1020px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+.orbit-track {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  animation: organza-orbit var(--orbit-duration) linear infinite;
+}
+
+.orbit-photo {
+  position: absolute;
+  left: calc(50% + var(--orbit-radius) * var(--x));
+  top: calc(50% + var(--orbit-radius) * var(--y));
+  width: var(--orbit-photo-width);
+  aspect-ratio: 120 / 154;
+  transform: translate(-50%, -50%);
+}
+
+.orbit-photo-upright {
+  width: 100%;
+  height: 100%;
+  animation: organza-orbit var(--orbit-duration) linear infinite reverse;
+}
+
+.orbit-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: rotate(var(--tilt));
+}
+
+@keyframes organza-orbit {
+  from { transform: rotate(0turn); }
+  to { transform: rotate(1turn); }
+}
+
+.orbit-footer-identity {
+  grid-row: 2;
+}
+
+.orbit-footer-identity > p {
+  margin: 0;
+}
+
+.orbit-footer-identity .orbit-footer-name {
+  color: var(--wine);
+  font: 400 clamp(40px, 8.4vw, 120px)/1 'DM Serif Display', Georgia, serif;
+  letter-spacing: -.055em;
+}
+
+.orbit-footer-name sup {
+  margin-left: .3em;
+  font: 500 .19em Montserrat, Arial, sans-serif;
+  letter-spacing: 0;
+  vertical-align: super;
+}
+
+.orbit-footer-links {
+  grid-row: 3;
+  width: min(49%, 430px);
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.orbit-footer-links nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 14px;
+}
+
+.orbit-footer-links nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  font-size: 10px;
+  letter-spacing: .04em;
+}
+
+.orbit-footer-links .site-author {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--wine);
+  font-size: 11px;
+}
+
+.orbit-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .orbit-photo-upright img {
+    pointer-events: auto;
+    transition: scale .25s ease;
+  }
+
+  .orbit-footer:has(.orbit-photo img:hover) :is(.orbit-track, .orbit-photo, .orbit-photo-upright),
+  .orbit-footer:focus-within :is(.orbit-track, .orbit-photo, .orbit-photo-upright) {
+    animation-play-state: paused;
+  }
+
+  .orbit-photo:has(img:hover) {
+    z-index: 1;
+  }
+
+  .orbit-photo img:hover {
+    scale: 1.12;
+  }
+}
+
+@media (max-width: 850px) {
+  .orbit-footer-stage {
+    --orbit-radius: 37%;
+    --orbit-photo-width: 13.5%;
+    max-width: 580px;
+    grid-template-rows: auto auto;
+    aspect-ratio: auto;
+  }
+
+  .orbit-track, .orbit-footer-identity {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .orbit-track {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .orbit-photo {
+    left: calc(50% + var(--orbit-radius) * var(--mobile-x));
+    top: calc(50% + var(--orbit-radius) * var(--mobile-y));
+  }
+
+  .orbit-photo:nth-child(n + 9) {
+    display: none;
+  }
+
+  .orbit-footer-identity {
+    align-self: center;
+    width: 46%;
+    font-size: clamp(10px, 2.5vw, 13px);
+  }
+
+  .orbit-footer-identity .orbit-footer-name {
+    font-size: clamp(27px, 8.3vw, 60px);
+  }
+
+  .orbit-footer-links {
+    grid-row: 2;
+    width: min(100%, 430px);
+    margin-top: 0;
+  }
+
+  .orbit-footer-links nav a, .orbit-footer-links .site-author {
+    min-height: 44px;
+  }
+
+  .orbit-footer-links .site-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-track, .orbit-photo-upright {
+    animation: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .orbit-footer-identity {
+    width: 40%;
+    font-size: 9px;
+  }
+
+  .orbit-footer-identity .orbit-footer-name {
+    font-size: 25px;
+  }
+}
+
+@media (min-width: 851px) {
+  .orbit-footer-stage {
+    margin-top: calc(-1 * clamp(56px, 8vw, 115px));
+    --orbit-crop: min(calc((100vw - 24px) * .34), 347px);
+    margin-bottom: calc(-1 * var(--orbit-crop));
+    --orbit-wide: 1.25;
+    --orbit-flat: .71;
+    clip-path: inset(0 -12vw var(--orbit-crop));
+  }
+
+  .orbit-footer-stage {
+    container-type: inline-size;
+  }
+
+  .orbit-footer-identity {
+    /* The centered grid splits this spacing between its two flexible rows. */
+    padding-top: 64px;
+  }
+
+  .orbit-track, .orbit-photo-upright {
+    animation: none;
+  }
+
+  .orbit-photo {
+    --orbit-angle: calc(atan2(var(--y), var(--x)) + var(--orbit-progress));
+    /* Compress angular spacing at the top and bottom, and expand it at the sides. */
+    --orbit-position: calc(var(--orbit-angle) + .23rad * sin(2 * var(--orbit-angle)));
+    left: 50%;
+    top: 50%;
+    transform: translate(
+      calc(-50% + 39cqw * var(--orbit-wide) * cos(var(--orbit-position))),
+      calc(-50% + 39cqw * var(--orbit-flat) * sin(var(--orbit-position)))
+    );
+  }
+
+  .orbit-photo img {
+    transform: rotate(calc(var(--tilt) - 20deg * cos(var(--orbit-position))));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit-photo {
+      animation: organza-orbit-spacing var(--orbit-duration) linear infinite;
+    }
+  }
+
+  .orbit-footer-links {
+    margin-top: 12px;
+    padding-top: 6px;
+  }
+
+  .orbit-footer-links nav a {
+    min-height: 30px;
+  }
+}
+
+@media (min-width: 851px) and (max-width: 1000px) {
+  .orbit-footer-stage {
+    --orbit-crop: calc((100vw - 24px) * .32);
+    --orbit-wide: 1.12;
+  }
+}
+
+@property --orbit-progress {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0turn;
+}
+
+@keyframes organza-orbit-spacing {
+  from { --orbit-progress: 0turn; }
+  to { --orbit-progress: 1turn; }
+}
+
+.orbit-footer-links .orbit-footer-socials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+}
+
+.orbit-footer-links .orbit-footer-socials a {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  padding: 8px 4px 10px;
+  color: var(--wine);
+  letter-spacing: normal;
+}
+
+.orbit-footer-socials a + a {
+  border-left: 1px solid var(--line);
+}
+
+.orbit-footer-socials strong {
+  font: 400 clamp(23px, 3vw, 36px)/1.05 'DM Serif Display', Georgia, serif;
+}
+
+.orbit-footer-socials span {
+  font-size: 10px;
+  color: var(--ink);
+}
+
+.orbit-footer-recruitment {
+  max-width: 36rem;
+  margin: 20px auto 0;
+  padding: 14px 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
