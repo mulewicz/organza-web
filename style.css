@@ -1099,3 +1099,56 @@ footer.orbit-footer {
   height: .85em;
   vertical-align: -.04em;
 }
+
+.project-arrow .arrow-up-right {
+  display: block;
+  width: 1em;
+  height: 1em;
+  stroke-width: 1.6;
+}
+
+
+/* A shared editorial cover style across the session archive. */
+.sessions-index .editorial-session .editorial-session-link {
+  background: var(--session-paper, #fff);
+  border-color: #dcd7cf;
+  box-shadow: 0 4px 16px rgba(48, 35, 25, .055);
+}
+.sessions-index .editorial-session-text {
+  justify-content: flex-start;
+  gap: 20px;
+}
+.sessions-index .editorial-session .editorial-session-text h2 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-weight: 400;
+  color: var(--wine);
+  letter-spacing: -.04em;
+  margin: 8px 0;
+}
+.sessions-index .editorial-session .editorial-session-link:hover {
+  border-color: #b49c90;
+}
+.sessions-index .session-more-link {
+  position: relative;
+  width: fit-content;
+  text-decoration: none;
+}
+.sessions-index .session-more-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 35px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s ease;
+}
+.sessions-index .session-more-link:hover::after,
+.sessions-index .session-more-link:focus-visible::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sessions-index .session-more-link::after { transition: none; }
+}
