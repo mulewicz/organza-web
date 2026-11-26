@@ -324,6 +324,22 @@ document.addEventListener('keydown', event => {
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
+  let swipeStart;
+  stage.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' || !event.isPrimary) return;
+    swipeStart = {x: event.clientX, y: event.clientY, id: event.pointerId};
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointerup', event => {
+    if (!swipeStart || swipeStart.id !== event.pointerId) return;
+    const dx = event.clientX - swipeStart.x;
+    const dy = event.clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    stopSlideshow();
+    display(current + (dx < 0 ? 1 : -1));
+  });
+  stage.addEventListener('pointercancel', () => { swipeStart = null; });
   dialog.addEventListener('close', () => {
     ++photoRequest;
     loadingPhoto = false;
@@ -334,4 +350,72 @@ document.addEventListener('keydown', event => {
     image.removeAttribute('src');
     trigger?.focus({preventScroll: true});
   });
+})();
+
+
+// Keep navigation state predictable when the device rotates.
+matchMedia('(min-width: 981px)').addEventListener('change', event => {
+  if (!event.matches || !navigation || !toggle) return;
+  navigation.classList.remove('open');
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-label', 'Otwórz menu');
+});
+
+
+// Mobile editorial rhythm: cover depth, full-bleed frames and chapter colour.
+(() => {
+  const mobile = matchMedia('(max-width:680px)');
+  const reduceMotion = matchMedia('(prefers-reduced-motion:reduce)');
+  const cover = document.querySelector('.mobile-editorial-cover');
+  const hero = document.querySelector('.magazine-hero');
+  const chapterPalette = document.body.classList.contains('jazz')
+    ? ['#171315', '#28191f', '#541f2b', '#21171c']
+    : document.body.classList.contains('dolls')
+      ? ['#eedde2', '#e6c8d5', '#dcb9ca', '#f0dce5']
+      : null;
+  const chapters = chapterPalette ? [...document.querySelectorAll('.story-chapter')] : [];
+
+  if (document.querySelector('body.session-detail,body.session-story')) {
+    document.querySelectorAll(
+      '.story-row.solo>figure, .studio-photo-grid>figure:nth-child(6n+1), .women-grid>figure:nth-child(6n+1), ' +
+      '.fairies-grid>figure:nth-child(6n+1), .office-photo-grid>figure:nth-child(6n+1), ' +
+      '.heat-grid>figure:nth-child(6n+1), .nymph-grid>figure:nth-child(6n+1), ' +
+      '.autumn-grid>figure:nth-child(6n+1), .warsaw-grid>figure:nth-child(6n+1)'
+    ).forEach(figure => figure.classList.add('mobile-bleed'));
+  }
+
+  if (!cover && !chapters.length) return;
+  let queued = false;
+  let currentChapter = -1;
+  const update = () => {
+    queued = false;
+    if (!mobile.matches) {
+      cover?.style.removeProperty('--mobile-cover-scale');
+      document.body.style.removeProperty('--chapter-atmosphere');
+      currentChapter = -1;
+      return;
+    }
+    if (cover && hero && !reduceMotion.matches) {
+      const progress = Math.max(0, Math.min(1, (56 - hero.getBoundingClientRect().top) / (innerHeight * .85)));
+      cover.style.setProperty('--mobile-cover-scale', String(1.065 - progress * .065));
+    }
+    if (chapters.length) {
+      let active = 0;
+      chapters.forEach((chapter, index) => {
+        if (chapter.getBoundingClientRect().top < innerHeight * .6) active = index + 1;
+      });
+      if (active !== currentChapter) {
+        currentChapter = active;
+        document.body.style.setProperty('--chapter-atmosphere', chapterPalette[Math.min(active, chapterPalette.length - 1)]);
+      }
+    }
+  };
+  const requestUpdate = () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  };
+  window.addEventListener('scroll', requestUpdate, {passive:true});
+  window.addEventListener('resize', requestUpdate, {passive:true});
+  mobile.addEventListener('change', requestUpdate);
+  reduceMotion.addEventListener('change', requestUpdate);
+  requestUpdate();
 })();
