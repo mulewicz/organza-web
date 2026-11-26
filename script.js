@@ -366,8 +366,6 @@ matchMedia('(min-width: 981px)').addEventListener('change', event => {
 (() => {
   const mobile = matchMedia('(max-width:680px)');
   const reduceMotion = matchMedia('(prefers-reduced-motion:reduce)');
-  const cover = document.querySelector('.mobile-editorial-cover');
-  const hero = document.querySelector('.magazine-hero');
   const chapterPalette = document.body.classList.contains('jazz')
     ? ['#171315', '#28191f', '#541f2b', '#21171c']
     : document.body.classList.contains('dolls')
@@ -384,21 +382,17 @@ matchMedia('(min-width: 981px)').addEventListener('change', event => {
     ).forEach(figure => figure.classList.add('mobile-bleed'));
   }
 
-  if (!cover && !chapters.length) return;
+  if (!chapters.length) return;
   let queued = false;
   let currentChapter = -1;
   const update = () => {
     queued = false;
     if (!mobile.matches) {
-      cover?.style.removeProperty('--mobile-cover-scale');
       document.body.style.removeProperty('--chapter-atmosphere');
       currentChapter = -1;
       return;
     }
-    if (cover && hero && !reduceMotion.matches) {
-      const progress = Math.max(0, Math.min(1, (56 - hero.getBoundingClientRect().top) / (innerHeight * .85)));
-      cover.style.setProperty('--mobile-cover-scale', String(1.065 - progress * .065));
-    }
+
     if (chapters.length) {
       let active = 0;
       chapters.forEach((chapter, index) => {
