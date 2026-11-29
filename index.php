@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="<?php echo get_stylesheet_uri(); ?>" />
-  <script defer src="<?php echo get_template_directory_uri(); ?>/script.js"></script>
+  <?php wp_head(); ?>
 </head>
 <body id="top">
+  <?php wp_body_open(); ?>
   <a class="skip-link" href="#main">Przejdź do treści</a>
   <div class="intro-line" aria-hidden="true"><span>TWÓRCZE KOŁO NAUKOWE</span><span>POLITECHNIKA WARSZAWSKA</span><span>MODA / SZTUKA / NAUKA</span></div>
   <header class="site-header refined-navbar"><a class="wordmark" href="#top" aria-label="Organza — strona główna"><img class="brand-logo" src="<?php echo get_template_directory_uri(); ?>/assets/logo_white.png" alt="Organza" width="44" height="44"></a><nav class="main-nav" id="navigation" aria-label="Menu główne"><a href="#work">Projekty</a><a href="badania.html">Badania</a><a href="sesje.html">Sesje zdjęciowe</a><a href="warsztaty.html">Warsztaty</a><a href="#events">Kalendarz</a><a href="#people">O nas</a></nav><a class="header-cta" href="#join">Obserwuj nas </a><button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button></header>
@@ -128,5 +128,6 @@
     </div>
     <p class="orbit-footer-recruitment"><strong>Chcesz dołączyć?</strong> Terminy naboru ogłaszamy w naszych mediach społecznościowych.</p>
   </footer>
+  <?php wp_footer(); ?>
 </body>
 </html>
