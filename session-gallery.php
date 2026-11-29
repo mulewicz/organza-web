@@ -2,7 +2,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$html = file_get_contents( get_theme_file_path( organza_session_file() ) );
+$html = file_get_contents( get_theme_file_path( organza_subpage_file() ) );
 if ( false === $html ) {
     status_header( 404 );
     return;
@@ -10,7 +10,7 @@ if ( false === $html ) {
 
 status_header( 200 );
 
-// The static galleries share their assets with the theme.
+// The static pages share their assets with the theme.
 echo preg_replace_callback(
     '/\s(href|src)="((?:assets\/|[a-z0-9-]+\.(?:html|css|js)(?=[#"]))[^"]*)"/i',
     function ( $match ) {
@@ -20,7 +20,7 @@ echo preg_replace_callback(
             $url = home_url( '/sesje' );
         } elseif ( 'index.html' === $path ) {
             $url = home_url( '/' );
-        } elseif ( preg_match( '/\Asesja-[a-z0-9-]+\.html\z/', $path ) ) {
+        } elseif ( preg_match( '/\A[a-z0-9-]+\.html\z/', $path ) ) {
             $url = home_url( '/' . $path );
         } elseif ( 'style.css' === $path ) {
             $url = get_stylesheet_uri();

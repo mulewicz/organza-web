@@ -19,7 +19,7 @@ function organza_enqueue_assets() {
 
 add_action( 'wp_enqueue_scripts', 'organza_enqueue_assets' );
 
-function organza_session_file() {
+function organza_subpage_file() {
     global $wp;
 
     $request = trim( $wp->request ?? '', '/' );
@@ -27,7 +27,7 @@ function organza_session_file() {
         return 'sesje.html';
     }
 
-    if ( preg_match( '/\Asesja-[a-z0-9-]+\.html\z/', $request )
+    if ( preg_match( '/\A[a-z0-9-]+\.html\z/', $request )
         && is_file( get_theme_file_path( $request ) ) ) {
         return $request;
     }
@@ -45,12 +45,12 @@ add_action( 'template_redirect', function () {
 }, 1 );
 
 add_filter( 'redirect_canonical', function ( $redirect ) {
-    return organza_session_file() ? false : $redirect;
+    return organza_subpage_file() ? false : $redirect;
 } );
 
 add_filter( 'template_include', function ( $template ) {
-    $session_file = organza_session_file();
-    if ( $session_file && is_readable( get_theme_file_path( $session_file ) ) ) {
+    $subpage_file = organza_subpage_file();
+    if ( $subpage_file && is_readable( get_theme_file_path( $subpage_file ) ) ) {
         return __DIR__ . '/session-gallery.php';
     }
 
