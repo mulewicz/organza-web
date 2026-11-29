@@ -33,7 +33,13 @@
 .story-row.solo{max-width:1020px;margin-inline:auto}
 .story-footer{margin-top:44px;border-top:1px solid currentColor;padding:24px 0}
 .story-footer a,.session-story>.collage-back{color:inherit}
+.dolls-credits{margin:0 0 32px;padding:20px 0;border-top:1px solid currentColor}
+.dolls-credits dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}
+.dolls-credits dt,.dolls-credits dd{font:400 12px/1.8 'DM Sans',Arial,sans-serif;margin:0}
+.dolls-credits dt{opacity:.7}
+.dolls-credits a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
 @media(max-width:680px){
+ .dolls-credits dl{grid-template-columns:repeat(2,minmax(0,1fr))}
  .story-opening{grid-template-columns:1fr}
  .story-row[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  .story-row.mixed{grid-template-columns:1fr!important}
@@ -46,6 +52,22 @@
 <a class="collage-back" href="sesje.html">SESJE</a>
 <main class="story-page" id="main">
 <header class="story-heading"><p>ORGANZA / SESJE ZDJĘCIOWE</p><h1>Laleczki</h1><p class="slideshow-entry"><button type="button" data-slideshow aria-haspopup="dialog">Slideshow</button></p></header>
+<aside class="dolls-credits" aria-label="Zespół sesji">
+  <dl>
+    <div>
+      <dt>Fotografia</dt>
+      <dd><a href="https://www.instagram.com/norbertbozym/" target="_blank" rel="noopener noreferrer">@norbertbozym</a>, <a href="https://www.instagram.com/_shotsbyzu/" target="_blank" rel="noopener noreferrer">@_shotsbyzu</a>, <a href="https://www.instagram.com/okiem.sokola/" target="_blank" rel="noopener noreferrer">@okiem.sokola</a></dd>
+    </div>
+    <div>
+      <dt>Stylizacje i scenografia</dt>
+      <dd><a href="https://www.instagram.com/kn_organza/" target="_blank" rel="noopener noreferrer">@kn_organza</a></dd>
+    </div>
+    <div>
+      <dt>Makijaż</dt>
+      <dd><a href="https://www.instagram.com/aivayle/" target="_blank" rel="noopener noreferrer">@aivayle</a></dd>
+    </div>
+  </dl>
+</aside>
 <section class="story-opening" aria-label="Otwarcie sesji">
 <figure class="story-photo"><img src="assets/sesje/laleczki/web/04.jpg" alt="Laleczki — kadr 4" width="1365" height="2048" fetchpriority="high" decoding="async"></figure>
 <div class="story-copy"><h2>Zabawa w przebieranie.</h2><p>Papierowe ubrania, narysowana garderoba i zielona torebka. Sesja bawi się skalą, fakturą i światem przebieranek.</p></div>

@@ -11,7 +11,90 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script defer src="script.js"></script>
+  <style>
+    body.gallery-publikacje:has(> main.project-gallery-page) > .site-header.refined-navbar {
+      display: flex;
+      position: sticky;
+    }
+    .gallery-publikacje .project-gallery-page { padding-top: clamp(1.75rem, 4vw, 3.5rem); }
+    .gallery-publikacje .project-gallery-heading h1 { margin: .2em 0 .3em; }
+    .gallery-publikacje .selin-intro { padding: 1.25rem 0 0; }
+    .gallery-publikacje .selin-intro p { max-width: 50ch; font-size: clamp(.95rem, 1.4vw, 1.15rem); line-height: 1.65; }
+    .gallery-publikacje .selin-link { display: inline-block; font-size: .9rem; text-decoration: underline; }
+    .selin-intro .selin-link { margin-top: .75rem; }
+    .selin-editorial header > p { margin: .75rem 0 0; }
+    .selin-feature figcaption { letter-spacing: .09em; text-transform: uppercase; }
+    .gallery-publikacje main a { color: inherit; text-underline-offset: .2em; }
+    .selin-editorial { margin-top: clamp(2rem, 6vw, 5rem); padding-top: 1.5rem; border-top: 1px solid currentColor; }
+    .selin-editorial h2, .selin-feature h3 { margin: 0; font: 400 clamp(2.25rem, 6vw, 5rem)/1 'Gloock', Georgia, serif; }
+    .selin-feature { margin: 1.75rem 0; padding: clamp(1.25rem, 5vw, 4rem); background: #efe9df; color: #301f22; }
+    .selin-feature figcaption { margin-bottom: 1.25rem; font-size: .8rem; }
+    .selin-feature blockquote { margin: 0; }
+    .selin-feature blockquote > p { max-width: 60ch; margin: 1.5rem 0; font: 400 clamp(1.15rem, 2vw, 1.55rem)/1.55 'DM Serif Display', Georgia, serif; }
+    .selin-credits { padding: 1rem 0 0; margin: 0; list-style: none; border-top: 1px solid #b9aba2; font-size: .875rem; line-height: 1.6; }
+    .selin-credits li + li { margin-top: .5rem; }
+    .selin-pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.75rem, 3vw, 2rem); align-items: start; }
+    .selin-pages img { display: block; width: 100%; height: auto; }
+    @media (max-width: 560px) { .selin-pages { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body class="session-detail project-gallery-detail gallery-publikacje">
 <header class="site-header refined-navbar"><a class="wordmark" href="index.html#top" aria-label="Organza — strona główna"><img class="brand-logo" src="assets/logo_white.png" alt="Organza" width="44" height="44"></a><nav class="main-nav" id="navigation" aria-label="Menu główne"><a href="index.html#work">Projekty</a><a href="badania.html">Badania</a><a href="sesje.html">Sesje zdjęciowe</a><a href="warsztaty.html">Warsztaty</a><a href="index.html#events">Kalendarz</a><a href="index.html#people">O nas</a></nav><a class="header-cta" href="index.html#join">Obserwuj nas </a><button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button></header>
-<a class="collage-back" href="index.html#work" aria-label="Wróć do naszych prac"><span>NASZE PRACE</span></a><main class="project-gallery-page" id="main"><header class="project-gallery-heading"><span>ORGANZA / NASZE PRACE</span><h1>W magazynach modowych</h1><div><h2>Selin</h2><p>Pełny opis i autorzy — do uzupełnienia.</p></div></header><div class="project-gallery-collage"><figure class="project-gallery-cover"><img src="assets/selin.jpg" alt="Publikacja modowa z logo magazynu Selin"><figcaption>01 / SELIN</figcaption></figure><section class="project-gallery-intro"><span>ARCHIWUM W PRZYGOTOWANIU</span><h2>Selin</h2><p>Kolejne zdjęcia i szczegóły pojawią się tutaj wkrótce.</p></section><div class="project-gallery-slot project-gallery-slot-2"><span>02 / PUBLIKACJE</span><span>ZDJĘCIA WKRÓTCE</span></div><div class="project-gallery-slot project-gallery-slot-3"><span>03 / EDYTORIALE</span><span>ZDJĘCIA WKRÓTCE</span></div><div class="project-gallery-slot project-gallery-slot-4"><span>04 / ZA KULISAMI</span><span>ZDJĘCIA WKRÓTCE</span></div><div class="project-gallery-slot project-gallery-slot-5"><span>05 / KOLEJNE WYDANIA</span><span>ZDJĘCIA WKRÓTCE</span></div></div></main><footer class="project-gallery-footer"><a href="index.html#work"> NASZE PRACE</a><a href="index.html">STRONA GŁÓWNA </a></footer></body></html>
+<a class="collage-back" href="index.html#work" aria-label="Wróć do naszych prac"><span>NASZE PRACE</span></a><main class="project-gallery-page" id="main">
+  <header class="project-gallery-heading">
+    <span>ORGANZA / W MAGAZYNACH MODOWYCH</span>
+    <h1>Selin Magazine</h1>
+    <div class="selin-intro">
+      <p>Selin to magazyn o modzie, urodzie i fotografii. Na jego łamach ukazały się dwie sesje Organzy: „Office Siren” i „New Beginning”.</p>
+      <a class="selin-link" href="https://www.instagram.com/selin.magazine/" target="_blank" rel="noopener noreferrer">@selin.magazine na Instagramie ↗</a>
+    </div>
+  </header>
+
+  <section class="selin-editorial" aria-labelledby="office-selin-title">
+    <header>
+      <h2 id="office-selin-title">Office Siren</h2>
+      <p><a class="selin-link" href="sesja-office-siren-2025.html">Zobacz sesję Office Siren ↗</a></p>
+    </header>
+    <figure class="selin-feature">
+      <figcaption>Tekst opublikowany przez Selin Magazine</figcaption>
+      <blockquote lang="en">
+        <h3>Back to form</h3>
+        <p>Stripping back the noise, we focused purely on form, structure, and uncompromising clarity. In this session, minimalism takes center stage, allowing the sharp silhouettes and refined details to speak for themselves. It is a study of elegance through simplicity, created by the fashion team at KN Organza (<a href="https://www.instagram.com/kn_organza/">@kn_organza</a>) and captured by KN Focus (<a href="https://www.instagram.com/klubfocus/">@klubfocus</a>) at Warsaw University of Technology.</p>
+        <ul class="selin-credits">
+          <li>Wardrobe Stylist/Model: Krzysztof Rudnicki<br>IG: <a href="https://www.instagram.com/krzysiek.rudnickii/">krzysiek.rudnickii</a></li>
+          <li>Wardrobe Stylist/Model: Julia Domagała</li>
+          <li>Wardrobe Stylist/Model: Ewelina Syldatk</li>
+          <li>Photographer: Damian Marciszka<br>IG: <a href="https://www.instagram.com/okiem_damiana/">okiem_damiana</a></li>
+          <li>Wardrobe Stylist/Model/Publication: Zofia Nowicka<br>IG: <a href="https://www.instagram.com/nowicka.jpg/">nowicka.jpg</a></li>
+        </ul>
+      </blockquote>
+    </figure>
+    <div class="selin-pages" aria-label="Okładka i strony publikacji">
+      <img src="assets/selin/office_siren/selin.jpg" alt="Okładka Selin Magazine" width="1194" height="1565" loading="lazy">
+      <img src="assets/selin/office_siren/IMG_4010.jpg" alt="Office Siren w Selin Magazine, strona 1" width="1206" height="1560" loading="lazy">
+      <img src="assets/selin/office_siren/IMG_4011.jpg" alt="Office Siren w Selin Magazine, strona 2" width="1206" height="1584" loading="lazy">
+      <img src="assets/selin/office_siren/IMG_4012.jpg" alt="Office Siren w Selin Magazine, strona 3" width="1193" height="1561" loading="lazy">
+    </div>
+  </section>
+
+  <section class="selin-editorial" aria-labelledby="new-beginning-title">
+    <header>
+      <h2 id="new-beginning-title">New Beginning</h2>
+      <p><a class="selin-link" href="sesja-new-beginning.html">Zobacz sesję New Beginning ↗</a></p>
+    </header>
+    <div class="selin-feature">
+      <p>W marcu ponownie pojawiliśmy się na łamach Selin Magazine z sesją „New Beginning”. Inspiracją były różne sposoby świętowania i towarzyszące im kwiaty, światła oraz stroje.</p>
+      <ul class="selin-credits" aria-label="Zespół sesji">
+        <li>Fotografia · <a href="https://www.instagram.com/okiem_damiana/">@okiem_damiana</a></li>
+        <li>Modelka · <a href="https://www.instagram.com/w.malkowicz/">@w.malkowicz</a></li>
+        <li>Makijaż · <a href="https://www.instagram.com/ameliaakossak/">@ameliaakossak</a></li>
+        <li>Stylizacje · <a href="https://www.instagram.com/nowicka_portfolio/">@nowicka_portfolio</a>, <a href="https://www.instagram.com/julia.dollani/">@julia.dollani</a></li>
+      </ul>
+    </div>
+    <div class="selin-pages" aria-label="Zdjęcia z publikacji New Beginning">
+      <img src="assets/selin/new_beginning/IMG_4014.jpg" alt="New Beginning w Selin Magazine, kadr 1" width="1206" height="1555" loading="lazy">
+      <img src="assets/selin/new_beginning/IMG_4015.jpg" alt="New Beginning w Selin Magazine, kadr 2" width="1206" height="1561" loading="lazy">
+      <img src="assets/selin/new_beginning/IMG_4016.jpg" alt="New Beginning w Selin Magazine, kadr 3" width="1206" height="1584" loading="lazy">
+    </div>
+  </section>
+</main><footer class="project-gallery-footer"><a href="index.html#work"> NASZE PRACE</a><a href="index.html">STRONA GŁÓWNA </a></footer></body></html>

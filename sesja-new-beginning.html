@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#681F26" />
+  <meta name="description" content="ORGANZA — Fashion Lab. Moda, rzemiosło, eksperyment i technologia w jednym kole kreatywnym." />
+  <title>New Beginning — ORGANZA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+
+<style>
+.session-story{margin:0;background:var(--story-bg);color:var(--story-ink)}
+.session-story.babilon{--story-bg:#d5dadd;--story-ink:#25292e;--panel:#c2cdd1;--panel-alt:#e5e8e8;--panel-ink:#25292e}
+.session-story.dolls{--story-bg:#eedde2;--story-ink:#492733;--panel:#d8b4c2;--panel-alt:#e4cbd5;--panel-ink:#492733}
+.session-story .story-page{max-width:1440px;margin:auto;padding:48px 4vw 28px}
+.session-story .story-heading h1{font:400 clamp(48px,8vw,116px)/1.02 'Gloock',Georgia,serif;letter-spacing:-.035em;margin:18px 0 30px}
+.story-heading>p,.story-label{font:500 11px/1.6 'Poppins',Arial,sans-serif;letter-spacing:.08em}
+.story-opening{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,40px);align-items:center}
+.story-copy{background:var(--panel);color:var(--panel-ink);padding:clamp(24px,5vw,64px)}
+.story-copy h2{font:400 clamp(30px,4vw,58px)/1.1 'Gloock',Georgia,serif;margin:0 0 20px}
+.story-copy p{font:400 14px/1.8 'Poppins',Arial,sans-serif;max-width:33em}
+.story-photo{margin:0;min-width:0}
+.story-photo img{display:block;width:100%;height:auto}
+.story-chapter{margin-top:clamp(28px,5vw,72px);padding:clamp(14px,3vw,40px);background:var(--panel)}
+.story-chapter:nth-of-type(odd){background:var(--panel-alt)}
+.story-chapter h2{font:400 clamp(28px,4vw,52px)/1.12 'Gloock',Georgia,serif;margin:0 0 24px}
+.story-row{display:grid;gap:clamp(12px,2vw,24px);align-items:center}
+.story-row+.story-row{margin-top:clamp(16px,3vw,36px)}
+.story-row.solo{max-width:1020px;margin-inline:auto}
+.story-footer{margin-top:44px;border-top:1px solid currentColor;padding:24px 0}
+.story-footer a,.session-story>.collage-back{color:inherit}
+@media(max-width:680px){
+ .story-opening{grid-template-columns:1fr}
+ .story-row[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .story-row.mixed{grid-template-columns:1fr!important}
+ .session-story .story-page{padding-top:28px}
+}
+</style>
+
+<style>
+.babilon .story-chapter.dark {background:#252930;color:#f1ece6}
+.babilon .story-chapter.light {background:#e7e8e5;color:#282b30}
+.babilon .story-chapter.blue {background:#b2c4cc;color:#252b30}
+.babilon .story-copy {border-left:3px solid #963c45}
+</style>
+<style>
+.beginning-credits{margin:0 0 32px;padding:20px 0;border-top:1px solid currentColor}
+.beginning-credits dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0}
+.beginning-credits dt,.beginning-credits dd{margin:0;font:400 12px/1.8 'DM Sans',Arial,sans-serif}
+.beginning-credits dt{opacity:.7}
+.beginning-credits a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
+@media(max-width:680px){.beginning-credits dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>.session-story.beginning{--story-bg:#f4f3ef;--story-ink:#681F26;--panel:#eee0c5;--panel-alt:#f3e7dc;--panel-ink:#402b2c}.beginning .story-chapter.blue{background:#09234b;color:#f4f3ef}.beginning .story-chapter.mono{background:#25292c;color:#f4f3ef}.beginning .story-opening>.story-photo{max-width:560px;width:100%;justify-self:center}.beginning .story-copy p{font-size:16px}.beginning .story-row{align-items:center}@media(max-width:680px){.beginning .story-row[data-count="3"]{grid-template-columns:1fr 1fr!important}.beginning .story-row[data-count="3"]>figure:first-child{grid-column:1/-1}}</style></head>
+<body class="session-story beginning">
+<header class="site-header refined-navbar"><a class="wordmark" href="index.html#top" aria-label="Organza — strona główna"><img class="brand-logo" src="assets/logo_white.png" alt="Organza" width="44" height="44"></a><nav class="main-nav" id="navigation" aria-label="Menu główne"><a href="index.html#work">Projekty</a><a href="badania.html">Badania</a><a href="sesje.html">Sesje zdjęciowe</a><a href="warsztaty.html">Warsztaty</a><a href="index.html#events">Kalendarz</a><a href="index.html#people">O nas</a></nav><a class="header-cta" href="index.html#join">Obserwuj nas </a><button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button></header>
+<a class="collage-back" href="sesje.html">SESJE</a>
+<main class="story-page" id="main"><header class="story-heading"><p>ORGANZA / <time datetime="2026-01">STYCZEŃ 2026</time></p><h1>New Beginning</h1><p class="slideshow-entry"><button type="button" data-slideshow aria-haspopup="dialog">Slideshow</button></p></header>
+<aside class="beginning-credits" aria-label="Zespół sesji">
+  <dl>
+    <div>
+      <dt>Fotografia</dt>
+      <dd><a href="https://www.instagram.com/okiem_damiana/" target="_blank" rel="noopener noreferrer">@okiem_damiana</a></dd>
+    </div>
+    <div>
+      <dt>Modelka</dt>
+      <dd><a href="https://www.instagram.com/w.malkowicz/" target="_blank" rel="noopener noreferrer">@w.malkowicz</a></dd>
+    </div>
+    <div>
+      <dt>Makijaż</dt>
+      <dd><a href="https://www.instagram.com/ameliaakossak/" target="_blank" rel="noopener noreferrer">@ameliaakossak</a></dd>
+    </div>
+    <div>
+      <dt>Stylizacje</dt>
+      <dd><a href="https://www.instagram.com/nowicka_portfolio/" target="_blank" rel="noopener noreferrer">@nowicka_portfolio</a></dd>
+      <dd><a href="https://www.instagram.com/julia.dollani/" target="_blank" rel="noopener noreferrer">@julia.dollani</a></dd>
+    </div>
+  </dl>
+</aside>
+<section class="story-opening" aria-label="Otwarcie sesji"><figure class="story-photo"><img src="assets/sesje/new_beginning/web/09.jpg" width="1333" height="2000" alt="Portret z kolorowym makijażem na złotym tle" loading="eager" decoding="async"></figure><div class="story-copy"><h2>Nowy początek.<br>Pełnia koloru.</h2><p>Kwiaty, satynowy połysk i wyrazisty makijaż. Ciepłe, złote tło spotyka się tutaj z chłodnym błękitem, a spokojny portret przechodzi w eksperyment ze światłem i ruchem.</p></div></section><section class="story-chapter"><h2>W stronę światła</h2><div class="story-row" data-count="2" style="grid-template-columns:0.6665fr 0.6665fr"><figure class="story-photo"><img src="assets/sesje/new_beginning/web/01.jpg" width="1333" height="2000" alt="Jasna satynowa stylizacja na złotym tle" loading="lazy" decoding="async"></figure><figure class="story-photo"><img src="assets/sesje/new_beginning/web/03.jpg" width="1333" height="2000" alt="Modelka w jasnej stylizacji obejmująca ramiona" loading="lazy" decoding="async"></figure></div><div class="story-row" data-count="2" style="grid-template-columns:0.6665fr 0.6665fr"><figure class="story-photo"><img src="assets/sesje/new_beginning/web/00.jpg" width="1333" height="2000" alt="Portret z zamkniętymi oczami i kwiatami we włosach" loading="lazy" decoding="async"></figure><figure class="story-photo"><img src="assets/sesje/new_beginning/web/02.jpg" width="1333" height="2000" alt="Portret z różowym makijażem i lilią" loading="lazy" decoding="async"></figure></div></section><section class="story-chapter"><h2>Kwiaty i gesty</h2><div class="story-row" data-count="3" style="grid-template-columns:0.6665fr 0.6665fr 0.6665fr"><figure class="story-photo"><img src="assets/sesje/new_beginning/web/08.jpg" width="1333" height="2000" alt="Portret przez ramię z kwiatową kompozycją" loading="lazy" decoding="async"></figure><figure class="story-photo"><img src="assets/sesje/new_beginning/web/10.jpg" width="1333" height="2000" alt="Zbliżenie z lilią i dłonią na ramieniu" loading="lazy" decoding="async"></figure><figure class="story-photo"><img src="assets/sesje/new_beginning/web/11.jpg" width="1333" height="2000" alt="Kolorowy top na złotym tle" loading="lazy" decoding="async"></figure></div></section><section class="story-chapter mono"><h2>Między bezruchem a ruchem</h2><div class="story-row solo" style="max-width:620px"><figure class="story-photo"><img src="assets/sesje/new_beginning/web/04.jpg" width="1333" height="2000" alt="Czarno-biały portret z efektem ruchu" loading="lazy" decoding="async"></figure></div></section><section class="story-chapter blue"><h2>Po drugiej stronie koloru</h2><div class="story-row" data-count="3" style="grid-template-columns:0.6665fr 0.6665fr 0.6665fr"><figure class="story-photo"><img src="assets/sesje/new_beginning/web/05.jpg" width="1333" height="2000" alt="Niebieski portret z rozmytym światłem" loading="lazy" decoding="async"></figure><figure class="story-photo"><img src="assets/sesje/new_beginning/web/06.jpg" width="1333" height="2000" alt="Podwójny portret w kobaltowym świetle" loading="lazy" decoding="async"></figure><figure class="story-photo"><img src="assets/sesje/new_beginning/web/07.jpg" width="1333" height="2000" alt="Rozmyty profil z kwiatami w niebieskim świetle" loading="lazy" decoding="async"></figure></div></section><footer class="story-footer"><a href="sesje.html">Wszystkie sesje</a></footer></main><section class="next-session" aria-label="Następna sesja">
+  <a class="next-session-link" href="sesja-jazz-w-kamienicy.html">
+    <div class="next-session-copy"><span>Następna sesja</span><h2>Jazz w kamienicy</h2><span>Zobacz sesję i zdjęcia</span></div>
+    <img src="assets/sesje/jazz_w_kamienicy/web/04.jpg" alt="Jazz w kamienicy — okładka kolejnej sesji" loading="lazy">
+  </a>
+</section></body></html>

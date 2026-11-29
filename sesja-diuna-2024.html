@@ -11,14 +11,94 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script defer src="script.js"></script>
+
+<style>
+.diuna-sequence {grid-column:1/-1;padding:clamp(16px,3vw,40px);margin-top:24px}
+.diuna-sequence h2 {font:400 clamp(30px,4vw,58px)/1.1 'Gloock',Georgia,serif;margin:0 0 24px}
+.diuna-sequence-dark {background:#11110f;color:#eee7d9}
+.diuna-sequence-sand {background:#d9c8a8;color:#30291f}
+.diuna-sequence-earth {background:#bca58a;color:#30291f}
+.diuna-sequence-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);align-items:center}
+.diuna-sequence-row[data-count="1"] {grid-template-columns:1fr;max-width:1000px;margin-inline:auto}
+.diuna-sequence-row + .diuna-sequence-row {margin-top:clamp(16px,3vw,36px)}
+.diuna-sequence-photo {margin:0;min-width:0}
+.diuna-sequence-photo img {display:block;width:100%;height:auto}
+@media(max-width:680px){
+ .diuna-spread {padding:22px 16px 28px;gap:12px}
+ .diuna-intro {display:block;padding-top:0}
+ .diuna-intro h1 {font-size:54px}
+ .diuna-intro-note {padding-top:10px}
+ .diuna-sequence {padding:14px;margin-top:16px}
+ .diuna-sequence h2 {font-size:28px;margin-bottom:18px}
+ .diuna-sequence-row {gap:10px}
+}
+
+.diuna-detail .diuna-text-opening {
+  grid-column:1/-1;min-height:0;padding:clamp(22px,4vw,48px);
+  display:block;
+}
+.diuna-detail .diuna-text-opening h2 {margin:18px 0;max-width:900px}
+.diuna-detail .diuna-text-opening h2 br {display:none}
+.diuna-detail .diuna-text-opening h2 {word-spacing:.08em}
+
+.diuna-credits {max-width:540px}
+.diuna-credits time {font:500 13px/1.6 'Poppins',Arial,sans-serif}
+.diuna-credits dl {display:grid;gap:14px;margin:18px 0 0}
+.diuna-credits dl>div {display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px}
+.diuna-credits dt,.diuna-credits dd {font:400 12px/1.8 'Poppins',Arial,sans-serif;margin:0}
+.diuna-credits dt {opacity:.7}
+.diuna-credits a {text-underline-offset:4px;overflow-wrap:anywhere}
+.diuna-credits a:hover {text-decoration:underline}
+@media(max-width:680px){.diuna-credits {max-width:none}.diuna-credits dl>div {grid-template-columns:80px minmax(0,1fr);gap:8px}}
+</style>
 </head>
 <body class="session-detail diuna-detail">
 <header class="site-header refined-navbar"><a class="wordmark" href="index.html#top" aria-label="Organza — strona główna"><img class="brand-logo" src="assets/logo_white.png" alt="Organza" width="44" height="44"></a><nav class="main-nav" id="navigation" aria-label="Menu główne"><a href="index.html#work">Projekty</a><a href="badania.html">Badania</a><a href="sesje.html">Sesje zdjęciowe</a><a href="warsztaty.html">Warsztaty</a><a href="index.html#events">Kalendarz</a><a href="index.html#people">O nas</a></nav><a class="header-cta" href="index.html#join">Obserwuj nas </a><button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button></header>
-<a class="collage-back" href="sesje.html" aria-label="Wróć do sesji zdjęciowych"><span>SESJE</span></a><main id="main" class="diuna-spread" aria-label="Diuna — sesja zdjęciowa"><header class="diuna-intro"><div><span>ORGANZA × FOCUS / 2024</span><h1>DIUNA<span>.</span></h1><p class="slideshow-entry"><button type="button" data-slideshow aria-haspopup="dialog">Slideshow</button></p></div><div class="diuna-intro-note"><span>SESJA 001</span><p>Fotografia: Focus<br>Stylizacja i zespół: do uzupełnienia</p></div></header><figure class="diuna-frame diuna-opening"><img src="assets/sesje/diuna/Projekt_Diuna_Focus_5_kopia.jpg.webp" alt="Postać w piaskowej pelerynie na piasku" loading="eager"></figure><section class="diuna-title-panel"><span>01 / STUDIUM FORMY</span><h2>Między<br>piaskiem<br>a światłem.</h2><span>DIUNA / 2024</span></section><figure class="diuna-frame diuna-dark"><img src="assets/sesje/diuna/Projekt_Diuna_Focus_28_1.jpg.webp" alt="Portret z koroną na czarnym tle" loading="eager"></figure><figure class="diuna-frame diuna-close"><img src="assets/sesje/diuna/Diuna_Damian_Marciszka_5_kopia.jpg.webp" alt="Profil i detale korony" loading="lazy"></figure><figure class="diuna-frame diuna-outdoor"><img src="assets/sesje/diuna/Projekt_Diuna_Focus_19.jpg.webp" alt="Jasna suknia i korona w plenerze" loading="lazy"></figure><div class="diuna-divider"><span>DIUNA / ORGANZA × FOCUS</span><span>ZA KULISAMI </span></div><figure class="diuna-frame diuna-bts"><img src="assets/sesje/diuna/diuna-bts-04.jpg.webp" alt="Poprawianie stylizacji przed zdjęciami" loading="lazy"></figure></main>
+<a class="collage-back" href="sesje.html" aria-label="Wróć do sesji zdjęciowych"><span>SESJE</span></a><main id="main" class="diuna-spread" aria-label="Diuna — sesja zdjęciowa"><header class="diuna-intro"><div><span>ORGANZA × FOCUS / 2024</span><h1>DIUNA<span>.</span></h1><p class="slideshow-entry"><button type="button" data-slideshow aria-haspopup="dialog">Slideshow</button></p></div><div class="diuna-intro-note diuna-credits">
+  <time datetime="2024-05-11">11 maja 2024</time>
+  <dl>
+    <div><dt>Fotografia</dt><dd><a href="https://www.instagram.com/klubfocus/" target="_blank" rel="noopener noreferrer">@klubfocus</a>, <a href="https://www.instagram.com/kuba_vilk/" target="_blank" rel="noopener noreferrer">@kuba_vilk</a>, <a href="https://www.instagram.com/zmxmcz/" target="_blank" rel="noopener noreferrer">@zmxmcz</a>, <a href="https://www.instagram.com/okiem_damiana/" target="_blank" rel="noopener noreferrer">@okiem_damiana</a>, <a href="https://www.instagram.com/bielaniak/" target="_blank" rel="noopener noreferrer">@bielaniak</a></dd></div>
+    <div><dt>Modelka</dt><dd><a href="https://www.instagram.com/maja.gniadek/" target="_blank" rel="noopener noreferrer">@maja.gniadek</a></dd></div>
+    <div><dt>Makijaż</dt><dd><a href="https://www.instagram.com/wszeborowska__makeup/" target="_blank" rel="noopener noreferrer">@wszeborowska__makeup</a></dd></div>
+  </dl>
+</div></header><section class="diuna-title-panel diuna-text-opening"><span>01 / STUDIUM FORMY</span><h2>Między piaskiem a światłem.</h2><span>DIUNA / 2024</span></section><section class="diuna-sequence diuna-sequence-dark"><h2>Czerń i ornament</h2>
+<div class="diuna-sequence-row" data-count="2">
+<figure class="diuna-sequence-photo"><img src="assets/sesje/diuna/Projekt_Diuna_Focus_28_1.jpg.webp" alt="Portret z koroną na czarnym tle" loading="lazy"></figure>
+<figure class="diuna-sequence-photo"><img src="assets/sesje/diuna/Diuna_Damian_Marciszka_5_kopia.jpg.webp" alt="Profil i detale korony" loading="lazy"></figure>
+</div>
+<div class="diuna-sequence-row" data-count="2">
+<figure class="diuna-sequence-photo"><img src="assets/sesje/diuna/IMG_3985.jpg" alt="Portret w czarnym welonie z ozdobą na twarzy" loading="lazy" decoding="async"></figure>
+<figure class="diuna-sequence-photo"><img src="assets/sesje/diuna/IMG_3986.jpg" alt="Czarna stylizacja z welonem i szkatułką" loading="lazy" decoding="async"></figure>
+</div>
+</section>
+<section class="diuna-sequence diuna-sequence-sand"><h2>Piaskowe tonacje</h2>
+<div class="diuna-sequence-row" data-count="2">
+<figure class="diuna-sequence-photo"><img src="assets/sesje/diuna/IMG_3987.jpg" alt="Jasna stylizacja z ozdobnym nakryciem głowy" loading="lazy" decoding="async"></figure>
+<figure class="diuna-sequence-photo"><img src="assets/sesje/diuna/IMG_3988.jpg" alt="Portret w piaskowej pelerynie i jasnym nakryciu głowy" loading="lazy" decoding="async"></figure>
+</div>
+</section>
+<section class="diuna-sequence diuna-sequence-earth"><h2>W plenerze</h2>
+<div class="diuna-sequence-row" data-count="2">
+<figure class="diuna-sequence-photo"><img src="assets/sesje/diuna/Projekt_Diuna_Focus_19.jpg.webp" alt="Jasna suknia i korona w plenerze" loading="lazy"></figure>
+<figure class="diuna-sequence-photo"><img src="assets/sesje/diuna/IMG_3990.jpg" alt="Profil modelki w piaskowej stylizacji na tle pleneru" loading="lazy" decoding="async"></figure>
+</div>
+</section>
+<section class="diuna-sequence diuna-sequence-dark"><h2>Za kulisami</h2>
+<div class="diuna-sequence-row" data-count="1">
+<figure class="diuna-sequence-photo"><img src="assets/sesje/diuna/diuna-bts-04.jpg.webp" alt="Poprawianie stylizacji przed zdjęciami" loading="lazy"></figure>
+</div>
+<div class="diuna-sequence-row" data-count="1">
+<figure class="diuna-sequence-photo"><img src="assets/sesje/diuna/IMG_3991.jpg" alt="Przygotowania do zdjęć studyjnych" loading="lazy" decoding="async"></figure>
+</div>
+<div class="diuna-sequence-row" data-count="2">
+<figure class="diuna-sequence-photo"><img src="assets/sesje/diuna/IMG_3992.jpg" alt="Plan zdjęciowy z oświetleniem i zespołem" loading="lazy" decoding="async"></figure>
+<figure class="diuna-sequence-photo"><img src="assets/sesje/diuna/IMG_3993.jpg" alt="Poprawianie piaskowej peleryny podczas sesji plenerowej" loading="lazy" decoding="async"></figure>
+</div>
+</section></main>
 <section class="next-session" aria-label="Następna sesja">
-  <a class="next-session-link" href="sesja-jazz-w-kamienicy.html">
-    <div class="next-session-copy"><span>Następna sesja</span><h2>Jazz w kamienicy</h2><span>Zobacz sesję i zdjęcia</span></div>
-    <img src="assets/sesje/jazz_w_kamienicy/web/04.jpg" alt="Jazz w kamienicy — okładka kolejnej sesji" loading="lazy">
+  <a class="next-session-link" href="sesja-new-beginning.html">
+    <div class="next-session-copy"><span>Następna sesja</span><h2>New Beginning</h2><span>Zobacz sesję i zdjęcia</span></div>
+    <img src="assets/sesje/new_beginning/web/09.jpg" alt="New Beginning — okładka kolejnej sesji" loading="lazy">
   </a>
 </section>
 <footer class="collage-end"><a href="sesje.html"> WSZYSTKIE SESJE</a></footer></body></html>

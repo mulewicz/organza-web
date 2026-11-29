@@ -212,7 +212,7 @@ document.addEventListener('keydown', event => {
   const scheduleSlide = () => {
     clearTimeout(slideshowTimer);
     if (playing && dialog.open && image.complete && !loadingPhoto) {
-      slideshowTimer = setTimeout(() => display(current + 1), 4500);
+      slideshowTimer = setTimeout(() => display(current + 1), 2000);
     }
   };
   const startSlideshow = () => {
