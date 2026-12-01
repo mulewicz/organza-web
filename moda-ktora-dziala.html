@@ -11,8 +11,62 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script defer src="script.js"></script>
+  <style>
+    .smart-cover, .smart-collage figure { margin: 0; }
+    .smart-cover img, .smart-collage img { display: block; width: 100%; height: auto; }
+    .smart-cover { margin-block: 2rem; }
+    .smart-story { max-width: 76ch; }
+    .smart-story li + li { margin-top: .75rem; }
+    .smart-gallery { margin-top: clamp(2.5rem, 7vw, 6rem); }
+    .smart-gallery h2 { font: 400 clamp(2rem, 5vw, 4rem)/1.1 'DM Serif Display', Georgia, serif; }
+    .smart-collage { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(.5rem, 2vw, 1.5rem); align-items: center; }
+    .smart-collage figure { grid-column: span 3; }
+    .smart-collage .smart-wide { grid-column: 1 / -1; }
+    .smart-collage figure:is(:nth-child(2), :nth-child(6), :nth-child(11)) { grid-column: span 2; }
+    .smart-collage figure:is(:nth-child(3), :nth-child(7), :nth-child(12)) { grid-column: span 4; }
+    @media (max-width: 600px) {
+      .smart-collage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .smart-collage figure:nth-child(n):not(.smart-wide) { grid-column: span 1; }
+      .smart-collage figure.smart-wide { grid-column: 1 / -1; }
+    }
+  </style>
 </head>
-<body id="top"><a class="skip-link" href="#main">Przejdź do treści</a><header class="site-header refined-navbar"><a class="wordmark" href="index.html#top" aria-label="Organza — strona główna"><img class="brand-logo" src="assets/logo_white.png" alt="Organza" width="44" height="44"></a><nav class="main-nav" id="navigation" aria-label="Menu główne"><a href="index.html#work">Projekty</a><a href="badania.html">Badania</a><a href="sesje.html">Sesje zdjęciowe</a><a href="warsztaty.html">Warsztaty</a><a href="index.html#events">Kalendarz</a><a href="index.html#people">O nas</a></nav><a class="header-cta" href="#join">Obserwuj nas </a><button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button></header><main id="main" class="new-project-page"><span class="agenda-kind">ORGANZA / SMART TEXTILES</span><h1>Moda, która działa<span>.</span></h1><p class="new-project-lead">Inteligentna koszulka łączy projektowanie ubioru z technologią. Zaprezentowaliśmy ją podczas konferencji „Scaling Innovation for Europe: Sweden and Poland in Partnership”, z udziałem szwedzkiej Pary Królewskiej.</p><section class="new-project-story"><h2>Od materiału do prototypu</h2><p>Projekt pokazuje obszar, w którym rozwijamy Organzę: odzież jako przestrzeń dla nowych technologii. Szczegóły działania prototypu i dokumentację uzupełnimy wkrótce.</p><a class="text-link" href="https://drupaltestowy.pw.edu.pl/aktualnosci/spolecznosc-pw-na-spotkaniu-ze-szwedzka-para-krolewska" target="_blank" rel="noopener noreferrer">PRZECZYTAJ RELACJĘ PW </a></section><section aria-label="Galeria projektu"><div class="section-label"><span>GALERIA PROJEKTU</span><span>DOKUMENTACJA WKRÓTCE</span></div><div class="new-project-slots"><div><span>01 / PROTOTYP</span><strong>Zdjęcia wkrótce</strong></div><div><span>02 / DETAL TECHNOLOGII</span><strong>Zdjęcia wkrótce</strong></div><div><span>03 / PREZENTACJA</span><strong>Zdjęcia wkrótce</strong></div></div></section></main><footer class="orbit-footer" id="join">
+<body id="top"><a class="skip-link" href="#main">Przejdź do treści</a><header class="site-header refined-navbar"><a class="wordmark" href="index.html#top" aria-label="Organza — strona główna"><img class="brand-logo" src="assets/logo_white.png" alt="Organza" width="44" height="44"></a><nav class="main-nav" id="navigation" aria-label="Menu główne"><a href="index.html#work">Projekty</a><a href="badania.html">Badania</a><a href="sesje.html">Sesje zdjęciowe</a><a href="warsztaty.html">Warsztaty</a><a href="index.html#events">Kalendarz</a><a href="index.html#people">O nas</a></nav><a class="header-cta" href="#join">Obserwuj nas </a><button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button></header><main id="main" class="new-project-page"><span class="agenda-kind">ORGANZA / SMART TEXTILES</span><h1>Moda, która działa<span>.</span></h1><p class="new-project-lead">Inteligentna koszulka łączy projektowanie ubioru z technologią. Zaprezentowaliśmy ją podczas konferencji „Scaling Innovation for Europe: Sweden and Poland in Partnership”, z udziałem szwedzkiej Pary Królewskiej.</p><figure class="smart-cover"><img src="assets/krol/okladka.png" alt="Spotkanie zespołu Organzy z gośćmi konferencji" width="2506" height="1398" fetchpriority="high"></figure>
+<section class="new-project-story smart-story" aria-labelledby="smart-method">
+  <h2 id="smart-method">Jak koszulka zamienia ruch w sygnał?</h2>
+  <p>Na koszulce znajdują się elastyczne czujniki, które można drukować bezpośrednio na materiale. Nadruk podąża za tkaniną. Gdy porusza się ciało, ubranie w wybranych miejscach rozciąga się lub zgina, a czujnik odkształca się razem z nim.</p>
+  <p>Jednym ze sposobów wykorzystania takiego nadruku jest pomiar rezystancji. W czujniku rezystancyjnym odkształcenie zmienia geometrię ścieżki przewodzącej, a w niektórych tuszach także układ połączeń między drobinami przewodzącymi. Oba efekty mogą zmienić opór elektryczny ścieżki. Moduł pomiarowy podłączony do jej końców rejestruje tę zmianę w czasie. Po kalibracji dla określonego ułożenia koszulki można powiązać przebieg sygnału z rozciągnięciem materiału, a z kilku czujników odczytać wzorzec ruchu.</p>
+  <p>Kluczowe jest miejsce nadruku. Ścieżka powinna leżeć tam, gdzie materiał regularnie zmienia kształt przy interesującym nas ruchu. Luźny krój, przesunięcie koszulki i powtarzane zginanie mogą zmieniać odpowiedź czujnika, dlatego czułość i powtarzalność sprawdza się na gotowym ubraniu. Trwałość po praniu wymaga osobnych prób.</p>
+  <p><a class="text-link" href="https://www.nature.com/articles/s44172-026-00675-8">Przykład badań nad drukowanymi czujnikami na koszulce</a></p>
+  <h2>Gdzie można ją wykorzystać?</h2>
+  <ul>
+    <li><strong>Trening i analiza ruchu.</strong> Czujniki umieszczone przy barku lub na tułowiu mogłyby rejestrować powtórzenia i porównywać przebieg ruchu między próbami.</li>
+    <li><strong>Ergonomia pracy.</strong> Nadruki na plecach mogłyby pomagać zliczać skłony lub wskazywać, kiedy pracownik przez dłuższy czas utrzymuje podobną pozycję.</li>
+    <li><strong>Interaktywne kostiumy.</strong> Sygnał z koszulki mógłby sterować światłem, dźwiękiem lub wizualizacją podczas występu.</li>
+  </ul>
+</section>
+<section class="smart-gallery" aria-labelledby="smart-gallery-title">
+  <h2 id="smart-gallery-title">Od prototypu do prezentacji</h2>
+  <div class="smart-collage">
+    <figure class="smart-wide"><img src="assets/krol/web/MWI-2386.jpg" alt="Próbki nadruków i wzorów na tekstyliach" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/krol/web/MWI-2360.jpg" alt="Zespół przy stanowisku z prototypami" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/krol/web/MWI-2365.jpg" alt="Dokumentacja projektu, kadr 3" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/krol/web/MWI-2366.jpg" alt="Dokumentacja projektu, kadr 4" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/krol/web/MWI-2374.jpg" alt="Dokumentacja projektu, kadr 5" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/krol/web/MWI-2382.jpg" alt="Dokumentacja projektu, kadr 6" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/krol/web/MWI-2383.jpg" alt="Dokumentacja projektu, kadr 7" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/krol/web/MWI-2389.jpg" alt="Dokumentacja projektu, kadr 8" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/krol/web/MWI-2398.jpg" alt="Dokumentacja projektu, kadr 9" loading="lazy" decoding="async"></figure>
+    <figure class="smart-wide"><img src="assets/krol/web/przemowa.jpg" alt="Sala konferencji Scaling Innovation for Europe" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/krol/web/MWI-2473.jpg" alt="Rozmowa przy stanowisku z koszulką" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/krol/web/MWI-2551.jpg" alt="Goście podczas prezentacji" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/krol/web/MWI-2560.jpg" alt="Dokumentacja projektu, kadr 13" loading="lazy" decoding="async"></figure>
+    <figure><img src="assets/krol/web/MWI-2604.jpg" alt="Rozmowa zespołu z gośćmi konferencji" loading="lazy" decoding="async"></figure>
+    <figure class="smart-wide"><img src="assets/krol/web/MWI-2613.jpg" alt="Dokumentacja projektu, kadr 15" loading="lazy" decoding="async"></figure>
+  </div>
+  <p><a class="text-link" href="https://drupaltestowy.pw.edu.pl/aktualnosci/spolecznosc-pw-na-spotkaniu-ze-szwedzka-para-krolewska">Przeczytaj relację PW</a></p>
+</section>
+</main><footer class="orbit-footer" id="join">
     <div class="orbit-footer-stage">
       <div class="orbit-track" aria-hidden="true">
         <div class="orbit-photo" style="--x: 1.00000; --y: 0.00000; --tilt: -5deg; --mobile-x: 1.00000; --mobile-y: 0.00000">
